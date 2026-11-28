@@ -1,9 +1,27 @@
-# ASG Airlines: local assessment pipeline
+# Fleet Turnaround & Flight Delay Analytics (ASG Airlines)
+
+![Python](https://img.shields.io/badge/Python-pandas-3776AB?logo=python&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-STRICT%20tables-003B57?logo=sqlite&logoColor=white)
+![Power BI](https://img.shields.io/badge/Power%20BI-report-F2C811?logo=powerbi&logoColor=black)
+
+A local ETL pipeline and Power BI report for an airline operations dataset:
+
+- **Extract:** read-only Excel ingestion with required sheet and column checks.
+- **Transform:** flight classification, booking and payment standardization,
+  reference checks, and in-memory quarantine of bad records (never silently fixed).
+- **Privacy:** passenger IDs replaced with HMAC-SHA256 tokens; only allowlisted
+  attributes (such as age band) reach the reporting model.
+- **Load:** a star schema (`FactFlights`, `FactBookings`, `FactPayments` plus airline,
+  route, date and passenger dimensions) written to CSV and SQLite, read back and
+  verified before publication.
+- **Report:** `ASG_Airlines_Operations.pbix`, a four-page Power BI report (Duration
+  Analysis, Route Performance, Airline Trends, Data Quality and Payments).
 
 This project profiles an airline workbook, keeps unresolved quality issues visible,
 and builds a restricted, pseudonymized reporting snapshot. The notebook is the
 learning walkthrough; the CLI calls the same functions for a repeatable local run.
-Nothing publishes, uploads, or builds a Power BI dashboard.
+The pipeline itself does not upload anything or build the Power BI report; the
+report was built separately on the pipeline's outputs.
 
 ## Architecture
 
